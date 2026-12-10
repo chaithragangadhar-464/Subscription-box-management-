@@ -9,7 +9,7 @@ const PORT = process.env.PORT || 5000;
 
 app.use(cors());
 app.use(express.json());
-app.use(express.static(path.join(__dirname, "public")));
+
 
 const hasSupabase = Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
 const supabase = hasSupabase
@@ -130,4 +130,10 @@ app.patch("/api/deliveries/:id/status", requireSupabase, async (req, res) => {
 
 app.get("*", (req, res) => res.sendFile(path.join(__dirname, "public", "index.html")));
 
-app.listen(PORT, () => console.log(`Subscription Hub running at http://localhost:${PORT}`));
+if (require.main === module) {
+  app.listen(PORT, () =>
+    console.log(`Subscription Hub running at http://localhost:${PORT}`)
+  );
+}
+
+module.exports = app;
