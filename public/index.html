@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A simple subscription business dashboard." />
+  <title>Bloom — Subscription Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">b.</span><span> bloom<span class="brand-light">club</span></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav>
+        <a class="nav-link active" href="#overview" data-page="overview"><span>▦</span> Overview</a>
+        <a class="nav-link" href="#products" data-page="products"><span>◇</span> Products</a>
+        <a class="nav-link" href="#subscribers" data-page="subscribers"><span>♧</span> Subscribers</a>
+        <a class="nav-link" href="#payments" data-page="payments"><span>↗</span> Payments</a>
+        <a class="nav-link" href="#deliveries" data-page="deliveries"><span>⌁</span> Deliveries</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><strong>Need a little help?</strong><p>Set up your store and keep everything blooming.</p><a href="#guide">Read the quick guide ↗</a></div>
+        <div class="profile"><div class="avatar">A</div><div><strong>Admin User</strong><small>Store administrator</small></div><span class="dots">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><div class="eyebrow">MONDAY, YOUR BUSINESS IS GROWING</div><h1 id="page-title">Good morning, Alex <span>✿</span></h1></div>
+        <div class="top-actions"><span class="live-pill"><i></i> Store overview</span><button class="icon-button" aria-label="Notifications">♧</button><div class="avatar small">A</div></div>
+      </header>
+
+      <section id="notice" class="notice hidden"></section>
+      <section id="overview-page" class="page">
+        <div class="hero-banner">
+          <div class="hero-copy"><span class="hero-kicker">YOUR BUSINESS, IN FULL BLOOM</span><h2>Make every<br>subscription count.</h2><p>One calm place to manage your products, people, payments and deliveries.</p><button class="primary-button" onclick="showPage('products')">Explore your store <span>→</span></button></div>
+          <div class="hero-photo" role="img" aria-label="Beautiful curated lifestyle products"></div>
+          <div class="hero-decoration">✳</div>
+        </div>
+
+        <div class="section-heading"><div><h2>At a glance</h2><p>Here’s what’s happening in your subscription business.</p></div><span class="muted-label">LIVE OVERVIEW</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total subscribers</span><span class="stat-icon lilac">♧</span></div><strong id="stat-subscribers">—</strong><small><span class="positive">●</span> Your community</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Active products</span><span class="stat-icon peach">◇</span></div><strong id="stat-products">—</strong><small>Available subscription plans</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Payments recorded</span><span class="stat-icon mint">↗</span></div><strong id="stat-payments">—</strong><small>All-time payment entries</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Upcoming deliveries</span><span class="stat-icon butter">⌁</span></div><strong id="stat-deliveries">—</strong><small>Scheduled and in transit</small></article>
+        </div>
+        <div class="content-grid">
+          <section class="panel"><div class="panel-heading"><div><h3>Recent subscribers</h3><p>Your newest community members</p></div><button class="text-button" onclick="showPage('subscribers')">View all →</button></div><div id="recent-subscribers" class="empty-state">Connect Supabase to see your subscribers.</div></section>
+          <section class="panel quote-panel"><div class="quote-mark">“</div><p>Small moments of delight make customers want to stay.</p><span>THE BLOOM CLUB WAY</span><div class="quote-flower">✿</div></section>
+        </div>
+      </section>
+
+      <section id="products-page" class="page hidden">
+        <div class="section-heading"><div><h2>Your products</h2><p>Create and manage the plans your customers can subscribe to.</p></div><button class="primary-button" onclick="openModal('product-modal')">＋ Add product</button></div>
+        <div id="products-list" class="product-grid"><div class="empty-state">Loading products…</div></div>
+      </section>
+
+      <section id="subscribers-page" class="page hidden">
+        <div class="section-heading"><div><h2>Your subscribers</h2><p>Get to know the people who make your business bloom.</p></div><button class="primary-button" onclick="openModal('subscriber-modal')">＋ Add subscriber</button></div>
+        <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>NAME</th><th>EMAIL</th><th>PLAN</th><th>STATUS</th><th></th></tr></thead><tbody id="subscribers-table"><tr><td colspan="5" class="empty-state">Loading subscribers…</td></tr></tbody></table></div></div>
+      </section>
+
+      <section id="payments-page" class="page hidden">
+        <div class="section-heading"><div><h2>Payments</h2><p>Keep an eye on subscription payment records.</p></div><button class="primary-button" onclick="openModal('payment-modal')">＋ Record payment</button></div>
+        <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>SUBSCRIBER</th><th>PRODUCT</th><th>AMOUNT</th><th>STATUS</th><th>DATE</th></tr></thead><tbody id="payments-table"><tr><td colspan="5" class="empty-state">Loading payments…</td></tr></tbody></table></div></div>
+        <p class="footnote">This starter records payment information only. It does not collect card details or process real payments.</p>
+      </section>
+
+      <section id="deliveries-page" class="page hidden">
+        <div class="section-heading"><div><h2>Deliveries</h2><p>Plan and track every order reaching a doorstep.</p></div><button class="primary-button" onclick="openModal('delivery-modal')">＋ Schedule delivery</button></div>
+        <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>SUBSCRIBER</th><th>PRODUCT</th><th>DELIVERY DATE</th><th>ADDRESS</th><th>STATUS</th></tr></thead><tbody id="deliveries-table"><tr><td colspan="5" class="empty-state">Loading deliveries…</td></tr></tbody></table></div></div>
+      </section>
+
+      <footer>Made with care <span>✿</span> Bloomclub Subscription Hub</footer>
+    </main>
+  </div>
+
+  <!-- Product modal -->
+  <div class="modal-backdrop hidden" id="product-modal"><form class="modal" onsubmit="createProduct(event)"><button type="button" class="modal-close" onclick="closeModal('product-modal')">×</button><span class="modal-kicker">GROW YOUR STORE</span><h2>Add a product</h2><label>Product name<input name="name" required placeholder="e.g. The Sunday Flower Box"></label><label>Description<textarea name="description" placeholder="What makes this subscription special?"></textarea></label><div class="form-row"><label>Price (₹)<input name="price" type="number" min="0" step="0.01" required placeholder="499"></label><label>Billing cycle<select name="billing_cycle"><option value="monthly">Monthly</option><option value="weekly">Weekly</option><option value="yearly">Yearly</option></select></label></div><label>Image URL (optional)<input name="image_url" type="url" placeholder="https://…"></label><button class="primary-button full" type="submit">Save product →</button></form></div>
+
+  <!-- Subscriber modal -->
+  <div class="modal-backdrop hidden" id="subscriber-modal"><form class="modal" onsubmit="createSubscriber(event)"><button type="button" class="modal-close" onclick="closeModal('subscriber-modal')">×</button><span class="modal-kicker">WELCOME SOMEONE NEW</span><h2>Add a subscriber</h2><label>Full name<input name="full_name" required placeholder="Jamie Parker"></label><label>Email address<input name="email" type="email" required placeholder="jamie@example.com"></label><label>Subscription plan<select name="product_id" id="subscriber-product" required></select></label><label>Delivery address<textarea name="delivery_address" placeholder="House number, street, city…"></textarea></label><button class="primary-button full" type="submit">Add subscriber →</button></form></div>
+
+  <!-- Payment modal -->
+  <div class="modal-backdrop hidden" id="payment-modal"><form class="modal" onsubmit="createPayment(event)"><button type="button" class="modal-close" onclick="closeModal('payment-modal')">×</button><span class="modal-kicker">PAYMENT RECORD</span><h2>Record a payment</h2><label>Subscriber<select name="subscriber_id" id="payment-subscriber" required></select></label><label>Product<select name="product_id" id="payment-product" required></select></label><label>Amount (₹)<input name="amount" type="number" min="0" step="0.01" required></label><label>Status<select name="status"><option value="paid">Paid</option><option value="pending">Pending</option><option value="failed">Failed</option></select></label><label>Payment reference (optional)<input name="payment_reference" placeholder="Receipt / transaction ID"></label><button class="primary-button full" type="submit">Save payment →</button></form></div>
+
+  <!-- Delivery modal -->
+  <div class="modal-backdrop hidden" id="delivery-modal"><form class="modal" onsubmit="createDelivery(event)"><button type="button" class="modal-close" onclick="closeModal('delivery-modal')">×</button><span class="modal-kicker">ON ITS WAY</span><h2>Schedule a delivery</h2><label>Subscriber<select name="subscriber_id" id="delivery-subscriber" required></select></label><label>Product<select name="product_id" id="delivery-product" required></select></label><label>Delivery date<input name="scheduled_for" type="date" required></label><label>Delivery address<textarea name="delivery_address" placeholder="Delivery address"></textarea></label><button class="primary-button full" type="submit">Schedule delivery →</button></form></div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
